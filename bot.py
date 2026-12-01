@@ -246,6 +246,11 @@ print(f"Подписчиков: {len(users['subscribers'])}")
 # ---------- 2. Рассылка напоминаний ----------
 
 if MODE == "send":
+    now = datetime.now(MSK)
+
+    if not (13 <= now.hour < 15):
+        print("Сейчас не время рассылки.")
+        sys.exit(0)
 
     # В субботу и воскресенье ничего не отправляем
     if datetime.now(MSK).weekday() >= 5:
